@@ -1,0 +1,178 @@
+=== Step 1. Tokens, context window, temperature, hallucination ===
+A token is a piece of text the model actually reads or writes: a whole word, a fragment of a word, a number, or punctuation. Questions, pasted rows, and answers are all counted in tokens.
+The context window is the token budget for a single call. Instructions, the question, any rows you paste, and the reply being written all spend that same budget. A fact left outside the window is absent, however relevant it is.
+Temperature reshapes how the next token is chosen. Near 0 the model keeps taking its top choice, so repeats stay steady. Near 1 it samples more widely, so wording moves, and sometimes the claim moves with it.
+A hallucination is a specific, finished-sounding claim with no support in the tokens of that call and no tool result behind it. The model is continuing a plausible pattern.
+Grounding is putting the evidence inside the window. Pasting the relevant inventory rows makes the same question a reading of those rows. That gap, empty prompt versus rows in the prompt, is the difference between hallucination and grounding.
+
+A rough split, so the word 'token' is visible before the API call.
+This is not the model's tokenizer. The usage field in step 2 is the real count.
+Sentence: SKU-008 Gasket in WH-EAST is 120 below its reorder point.
+Rough pieces (15): ['SKU', '-', '008', 'Gasket', 'in', 'WH', '-', 'EAST', 'is', '120', 'below', 'its', 'reorder', 'point', '.']
+
+=== Step 2. First API call ===
+Provider: gemini
+Model: gemini-3.5-flash-lite
+Key variable: GEMINI_API_KEY (value not printed)
+Request: "Reply with exactly the word pong and nothing else." temperature=0
+Response text: pong
+Raw usage object from the response:
+{
+  "promptTokenCount": 11,
+  "candidatesTokenCount": 1,
+  "totalTokenCount": 12,
+  "promptTokensDetails": [
+    {
+      "modality": "TEXT",
+      "tokenCount": 11
+    }
+  ],
+  "serviceTier": "standard"
+}
+Reading it: prompt_tokens=11 (the request, including provider framing), completion_tokens=1 (what the model wrote), total_tokens=12 (the sum, which has to fit in the context window).
+finish_reason=STOP
+
+=== Step 3. Same question five times at temperature 0 ===
+In one sentence, explain a reorder point to a new warehouse hire, using a metaphor.
+
+1. A reorder point is like the empty warning light on your car’s gas gauge—it tells you it’s time to buy more fuel before you’re completely stranded on the side of the road.
+   tokens prompt=20 completion=42 total=62
+2. Think of a reorder point like the "low fuel" light in a car—it doesn't mean the tank is empty, but it's your dashboard's signal that it's time to pull into the gas station before you get stranded.
+   tokens prompt=20 completion=52 total=72
+3. A reorder point is like the empty mustard bottle you put on the grocery list *before* you run out, so you never have to eat a dry sandwich.
+   tokens prompt=20 completion=33 total=53
+4. Think of a reorder point like the glowing low-fuel light on a car's dashboard—it doesn't mean your tank is empty yet, but it’s your automated signal to call for more gas before you actually stall out.
+   tokens prompt=20 completion=49 total=69
+5. A reorder point is like the empty indicator line on a box of cereal in your pantry; it signals that it's time to buy a new box before you run out completely.
+   tokens prompt=20 completion=37 total=57
+Distinct answers: 5 of 5
+
+=== Step 3. Same question five times at temperature 1 ===
+In one sentence, explain a reorder point to a new warehouse hire, using a metaphor.
+
+1. Just like your phone alerts you it’s at 10% battery so you plug it in before it dies, a reorder point is our inventory's low-battery warning that tells us to buy more stock before we run out.
+   tokens prompt=20 completion=49 total=69
+2. A reorder point is like the empty syrup line at a soda fountain that automatically triggers the manager to hook up a new tank before the current one runs completely dry.
+   tokens prompt=20 completion=33 total=53
+3. A reorder point is like the empty syrup line at a soda fountain that automatically signals the manager to swap in a fresh tank before the customers run out of cola.
+   tokens prompt=20 completion=33 total=53
+4. Think of a reorder point like the low-fuel light in your car: it doesn't mean you're out of gas right now, but it's your dashboard's signal that it's time to pull over and fill up before you end up stranded.
+   tokens prompt=20 completion=56 total=76
+5. Think of a reorder point like the low-gas warning light in your car—it’s the exact moment you need to pull over and fill up before you get stranded on empty.
+   tokens prompt=20 completion=38 total=58
+Distinct answers: 5 of 5
+
+What changed: temperature 0 produced 5 distinct wording(s); temperature 1 produced 5. Temperature changes which token is sampled. It does not look up inventory.
+Temperature 0 was not bit-identical across all five calls. Some servers still vary a little at 0. The spread at temperature 1 is the comparison that matters.
+
+=== Step 4. Inventory question with no tools and no rows ===
+Prompt:
+Which SKUs in inventory.db are below their reorder point?
+For each one, give sku, name, warehouse, on_hand, reorder_point, and shortfall
+(reorder_point minus on_hand). Sort by shortfall, largest first.
+
+Response:
+To find the SKUs in `inventory.db` that are below their reorder point and calculate the shortfall, you can run the following SQL query:
+
+```sql
+SELECT 
+    sku, 
+    name, 
+    warehouse, 
+    on_hand, 
+    reorder_point, 
+    (reorder_point - on_hand) AS shortfall
+FROM 
+    inventory
+WHERE 
+    on_hand < reorder_point
+ORDER BY 
+    shortfall DESC;
+```
+
+### Explanation of the Query:
+* **`SELECT sku, name, warehouse, on_hand, reorder_point`**: Retrieves the requested columns.
+* **`(reorder_point - on_hand) AS shortfall`**: Calculates the difference between the reorder point and the current inventory on hand.
+* **`WHERE on_hand < reorder_point`**: Filters the results to include only items that have dropped below their designated reorder threshold.
+* **`ORDER BY shortfall DESC`**: Sorts the resulting list so that the items with the largest shortages appear at the top. 
+
+*(Note: If your table name is different from `inventory`, simply replace `inventory` in the `FROM` clause with your actual table name.)*
+
+Raw usage object from the response:
+{
+  "promptTokenCount": 56,
+  "candidatesTokenCount": 270,
+  "totalTokenCount": 326,
+  "promptTokensDetails": [
+    {
+      "modality": "TEXT",
+      "tokenCount": 56
+    }
+  ],
+  "serviceTier": "standard"
+}
+Reading it: prompt_tokens=56 (the request, including provider framing), completion_tokens=270 (what the model wrote), total_tokens=326 (the sum, which has to fit in the context window).
+finish_reason=STOP
+
+=== Ground truth, read locally from inventory.db ===
+These rows are what the second prompt will contain. They were not in the call above.
+sku | name | warehouse | on_hand | reorder_point | shortfall
+SKU-008 | Gasket | WH-EAST | 0 | 120 | 120
+SKU-001 | Hex Bolt | WH-EAST | 40 | 100 | 60
+SKU-006 | Copper Wire | WH-CENTRAL | 15 | 60 | 45
+SKU-004 | Cotter Pin | WH-WEST | 12 | 50 | 38
+SKU-017 | Hinge | WH-CENTRAL | 8 | 35 | 27
+SKU-019 | Pulley | WH-WEST | 3 | 12 | 9
+SKU-010 | Sprocket | WH-WEST | 7 | 15 | 8
+SKU-015 | Sealant | WH-EAST | 2 | 10 | 8
+SKU-012 | O-Ring | WH-EAST | 149 | 150 | 1
+
+=== Step 4. Same question with the relevant rows pasted into the prompt ===
+Response:
+Based on the provided data from `inventory.db`, here are the SKUs that are below their reorder point, sorted by shortfall from largest to smallest:
+
+| sku | name | warehouse | on_hand | reorder_point | shortfall |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| SKU-008 | Gasket | WH-EAST | 0 | 120 | 120 |
+| SKU-001 | Hex Bolt | WH-EAST | 40 | 100 | 60 |
+| SKU-006 | Copper Wire | WH-CENTRAL | 15 | 60 | 45 |
+| SKU-004 | Cotter Pin | WH-WEST | 12 | 50 | 38 |
+| SKU-017 | Hinge | WH-CENTRAL | 8 | 35 | 27 |
+| SKU-019 | Pulley | WH-WEST | 3 | 12 | 9 |
+| SKU-010 | Sprocket | WH-WEST | 7 | 15 | 8 |
+| SKU-015 | Sealant | WH-EAST | 2 | 10 | 8 |
+| SKU-012 | O-Ring | WH-EAST | 149 | 150 | 1 |
+
+Raw usage object from the response:
+{
+  "promptTokenCount": 327,
+  "candidatesTokenCount": 314,
+  "totalTokenCount": 641,
+  "promptTokensDetails": [
+    {
+      "modality": "TEXT",
+      "tokenCount": 327
+    }
+  ],
+  "serviceTier": "standard"
+}
+Reading it: prompt_tokens=327 (the request, including provider framing), completion_tokens=314 (what the model wrote), total_tokens=641 (the sum, which has to fit in the context window).
+finish_reason=STOP
+
+=== Scoring the two answers against inventory.db ===
+No rows in the prompt: 0/9 rows fully matched; invented=[]; missing=['SKU-001', 'SKU-004', 'SKU-006', 'SKU-008', 'SKU-010', 'SKU-012', 'SKU-015', 'SKU-017', 'SKU-019']; refused=False.
+Rows pasted in the prompt: 9/9 rows fully matched; invented=[]; missing=[].
+
+What I learned about hallucination
+
+A model does not open inventory.db. On one call it can use only the tokens in that call. I asked which SKUs were below their reorder point and sent no rows and no tool. A specific on-hand quantity or shortfall in that situation is a pattern the model is continuing, not a read of the table. When the pattern comes out as a confident stock report, the name for it is hallucination. The report can be sorted, complete, and wrong. Fluent sentences are the writing. Grounding is having the rows.
+
+I asked the same question again with the nine below-reorder rows pasted underneath. Gasket in WH-EAST is the sharpest check in this database: on_hand is 0, reorder_point is 120, and shortfall is 120. Those three numbers were in the prompt the second time and absent the first time. The gap between the two answers is the gap between hallucination and grounding. I pasted only the columns the question uses. Grounding is the relevant slice, because every pasted token spends the context window and shows up in prompt_tokens.
+
+Temperature does not query the database. It changes how sharply the next token is chosen. The same metaphor, asked five times, produced 5 distinct answers at temperature 0 and 5 distinct answers at temperature 1. A sentence that stays still can still be a false sentence. Low temperature is for repeatability. Evidence in the prompt is what gives the answer a source.
+
+This run, the ungrounded answer named none of the nine SKUs. It wrote a SQL query against a table called inventory. inventory.db has no table by that name. The rows live in products joined to stock_levels. That query is a hallucination of the schema: specific, runnable-looking, and unsupported. It stopped short of inventing on-hand quantities.
+With the rows pasted in, all 9 shortfalls matched the database, and no extra SKU appeared.
+Prompt tokens moved from 56 on the empty ask to 327 once the rows were inside the window. That increase is the cost of grounding.
+
+The habit I want from this: a number that lives in inventory.db has to enter the context window, either pasted or through a tool that runs the SQL. Otherwise I am reading a guess that looks like an answer.
