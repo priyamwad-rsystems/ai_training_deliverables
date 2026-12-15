@@ -273,7 +273,7 @@ def post_json(url: str, headers: dict[str, str], payload: dict) -> dict:
 def complete(provider: Provider, user: str, temperature: float, max_tokens: int) -> Completion:
     key = os.environ[provider.key_env]
     last_error: Exception | None = None
-    for attempt in range(3):
+    for attempt in range(6):
         try:
             if provider.kind == "openai":
                 return complete_openai(provider, key, user, temperature, max_tokens)
@@ -293,8 +293,12 @@ def complete(provider: Provider, user: str, temperature: float, max_tokens: int)
                 any(code in message for code in ("HTTP 429", "HTTP 500", "HTTP 502", "HTTP 503"))
                 or "timed out" in message
             )
-            if attempt < 2 and retryable:
-                time.sleep(2 * (attempt + 1))
+            if attempt < 5 and retryable:
+                delay = 2 * (attempt + 1)
+                hinted = re.search(r"retry in ([0-9.]+)s", message)
+                if hinted:
+                    delay = min(90.0, float(hinted.group(1)) + 1)
+                time.sleep(delay)
                 continue
             raise
     raise APIError(str(last_error))
@@ -303,17 +307,23 @@ def complete(provider: Provider, user: str, temperature: float, max_tokens: int)
 def complete_openai(
     provider: Provider, key: str, user: str, temperature: float, max_tokens: int
 ) -> Completion:
-    payload = {
-        "model": provider.model,
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "messages": [{"role": "user", "content": user}],
-    }
-    body = post_json(
-        provider.url,
-        {"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-        payload,
-    )
+    headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+
+    def payload(limit_field: str) -> dict:
+        return {
+            "model": provider.model,
+            "temperature": temperature,
+            limit_field: max_tokens,
+            "messages": [{"role": "user", "content": user}],
+        }
+
+    try:
+        body = post_json(provider.url, headers, payload("max_completion_tokens"))
+    except APIError as error:
+        message = str(error)
+        if "max_completion_tokens" not in message or "unsupported_parameter" not in message:
+            raise
+        body = post_json(provider.url, headers, payload("max_tokens"))
     choice = body["choices"][0]
     raw_usage = body.get("usage") or {}
     usage = {

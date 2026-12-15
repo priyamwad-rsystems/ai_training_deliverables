@@ -1,0 +1,56 @@
+Provider: gemini
+Model: gemini-3.5-flash-lite
+Prompt: In one sentence, explain a reorder point to a new warehouse hire, using a metaphor.
+Runs per temperature: 5
+
+=== temperature 0.1 ===
+1. Think of a reorder point like the glowing low-fuel light on a car's dashboard: it’s the exact moment you need to pull over and restock before you run out on the highway.
+   tokens prompt=20 completion=42 total=62
+2. Think of a reorder point like the glowing low-fuel light in a car—it doesn't mean your tank is completely empty, but it is your automatic signal to pull over and buy more gas before you get stranded.
+   tokens prompt=20 completion=46 total=66
+3. A reorder point is like the empty warning line on a roll of toilet paper; it tells you it’s time to buy more before you’re completely out.
+   tokens prompt=20 completion=34 total=54
+4. Just like your car's low-fuel light turning on to tell you it’s time to visit the gas station before you run out on the highway, a reorder point is the exact inventory level that signals it's time to buy more stock before we run out.
+   tokens prompt=20 completion=56 total=76
+5. A reorder point is like the empty warning line on a salt shaker in the kitchen—it tells us to buy more before we completely run out so we never stop cooking.
+   tokens prompt=20 completion=35 total=55
+Distinct answers: 5 of 5
+Mean pairwise similarity: 0.406
+No wording repeated.
+
+=== temperature 0.5 ===
+1. Think of a reorder point like the automatic "low fuel" light in a car—it’s the exact moment you need to pull over and restock before you completely run out of gas on the highway.
+   tokens prompt=20 completion=43 total=63
+2. Think of a reorder point like the low-fuel warning light on your car's dashboard: it tells you to pull over and fill up *before* you're stranded on the side of the road.
+   tokens prompt=20 completion=43 total=63
+3. Think of a reorder point like the glowing low-fuel light on a car's dashboard: it tells you to pull over and get more gas *before* the tank completely runs dry and you get stranded.
+   tokens prompt=20 completion=43 total=63
+4. Think of a reorder point like the low-fuel light in your car—it’s the exact moment you need to pull over and restock before you run out completely.
+   tokens prompt=20 completion=36 total=56
+5. Think of a reorder point like the backup roll of toilet paper you put in the bathroom closet: it's the exact moment you realize you're getting low and need to buy more *before* you actually run out.
+   tokens prompt=20 completion=46 total=66
+Distinct answers: 5 of 5
+Mean pairwise similarity: 0.614
+No wording repeated.
+
+=== temperature 1.0 ===
+1. A reorder point is like the empty warning line on a roll of toilet paper—it’s the exact moment you need to buy more before you get caught completely out.
+   tokens prompt=20 completion=35 total=55
+2. A reorder point is like the empty syrup line at a soda fountain that automatically triggers a restock before the cups run dry.
+   tokens prompt=20 completion=26 total=46
+3. Think of a reorder point like the low-fuel light in a car: it doesn't mean you're out of gas yet, but it's your dashboard's signal that you need to pull into the station immediately so you don't end up stranded.
+   tokens prompt=20 completion=56 total=76
+4. Think of a reorder point like the automatic "refill" alarm on your phone's battery—it's the exact moment we order more stock so we never run out of juice while working.
+   tokens prompt=20 completion=41 total=61
+5. A reorder point is like the empty warning line in your shampoo bottle that signals it's time to buy a new one before you run completely dry.
+   tokens prompt=20 completion=31 total=51
+Distinct answers: 5 of 5
+Mean pairwise similarity: 0.413
+No wording repeated.
+
+=== How the answers varied ===
+temperature 0.1: 5 distinct of 5, mean pairwise similarity 0.406
+temperature 0.5: 5 distinct of 5, mean pairwise similarity 0.614
+temperature 1.0: 5 distinct of 5, mean pairwise similarity 0.413
+
+Temperature changes which next token is sampled. All fifteen replies were distinct, so this model did not pin the wording at any of these temperatures. Mean pairwise similarity was 0.406 at 0.1, 0.614 at 0.5, and 0.413 at 1.0. That score did not fall as temperature rose. Several sentences share an opening, which keeps the character overlap high. The claim stayed the same in every reply: a reorder point is a warning before you run out. The metaphor is the part that moves. At 0.1, three replies used a fuel light, one a toilet-paper line, and one a salt shaker. At 0.5, four used a fuel light and one used toilet paper. At 1.0 the five metaphors were a toilet-paper line, a soda fountain, a fuel light, a phone battery, and shampoo. None of these calls read inventory.db.
