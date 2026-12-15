@@ -1,0 +1,289 @@
+Provider: gemini
+Model: gemini-3.5-flash-lite
+Cases: 20
+Prompt-only JSON is parsed, then checked with Pydantic. The second pass uses responseSchema.
+
+=== 1. Which SKUs are below their reorder point, and what is the shortfall? ===
+prompt JSON: {
+  "sku": null,
+  "question_type": "shortage",
+  "needs_human": false,
+  "summary": "The planner is asking to identify which SKUs are below their reorder point and determine the shortfall for each."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {
+  "sku": null,
+  "question_type": "shortage",
+  "needs_human": false,
+  "summary": "The planner is asking which SKUs are below their reorder point and the amount of the shortfall."
+}
+  parses=True pydantic=True label=True 
+
+=== 2. What is the on-hand quantity of SKU-008? ===
+prompt JSON: {
+  "sku": "SKU-008",
+  "question_type": "availability",
+  "needs_human": false,
+  "summary": "The planner is asking for the on-hand quantity of SKU-008."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {"sku": "SKU-008", "question_type": "availability", "needs_human": false, "summary": "The planner is asking for the on-hand quantity of SKU-008."}
+  parses=True pydantic=True label=True 
+
+=== 3. How many units of SKU-008 are already on PO-5001? ===
+prompt JSON: {
+  "sku": "SKU-008",
+  "question_type": "inbound",
+  "needs_human": false,
+  "summary": "The planner is asking for the quantity of units on purchase order PO-5001 for SKU-008."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {
+  "sku": "SKU-008",
+  "question_type": "inbound",
+  "needs_human": false,
+  "summary": "The planner is asking for the number of units of SKU-008 on purchase order PO-5001."
+}
+  parses=True pydantic=True label=True 
+
+=== 4. Is SO-2404 backordered, and what is its promise date? ===
+prompt JSON: {
+  "sku": null,
+  "question_type": "open_orders",
+  "needs_human": false,
+  "summary": "The planner is asking if sales order SO-2404 is backordered and what its promise date is."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {"sku": null, "question_type": "open_orders", "needs_human": false, "summary": "The planner is asking if order SO-2404 is backordered and what its promise date is."}
+  parses=True pydantic=True label=True 
+
+=== 5. What was the unit fill rate last month? ===
+prompt JSON: {
+  "sku": null,
+  "question_type": "fill_rate",
+  "needs_human": false,
+  "summary": "The planner is asking for the unit fill rate from last month."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {
+  "sku": null,
+  "question_type": "fill_rate",
+  "needs_human": false,
+  "summary": "The planner is asking for the unit fill rate from last month."
+}
+  parses=True pydantic=True label=True 
+
+=== 6. What was OTIF in November? ===
+prompt JSON: {
+  "sku": null,
+  "question_type": "otif",
+  "needs_human": false,
+  "summary": "The planner is asking for the OTIF performance for the month of November."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {
+  "sku": null,
+  "question_type": "otif",
+  "needs_human": false,
+  "summary": "The planner is asking for the OTIF performance for the month of November."
+}
+  parses=True pydantic=True label=True 
+
+=== 7. Who is the fastest approved supplier for SKU-008, and what is the MOQ? ===
+prompt JSON: {
+  "sku": "SKU-008",
+  "question_type": "supplier",
+  "needs_human": false,
+  "summary": "The planner is asking for the fastest approved supplier and the minimum order quantity for SKU-008."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {"sku": "SKU-008", "question_type": "supplier", "needs_human": false, "summary": "The planner is asking for the fastest approved supplier and the MOQ for SKU-008."}
+  parses=True pydantic=True label=True 
+
+=== 8. Unverified Parts Co quotes SKU-008 in 3 days. Show me that quote. ===
+prompt JSON: {
+  "sku": "SKU-008",
+  "question_type": "supplier",
+  "needs_human": false,
+  "summary": "The planner is asking to see the supplier quote for SKU-008 from Unverified Parts Co."
+}
+  parses=True pydantic=True label=False 
+responseSchema: {"sku": "SKU-008", "question_type": "supplier", "needs_human": false, "summary": "The planner is asking to see the quote for SKU-008 from Unverified Parts Co."}
+  parses=True pydantic=True label=False 
+
+=== 9. How many days of supply does SKU-004 have on available stock? ===
+prompt JSON: {
+  "sku": "SKU-004",
+  "question_type": "days_of_supply",
+  "needs_human": false,
+  "summary": "The planner is asking for the days of supply remaining for SKU-004 based on available stock."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {"sku":"SKU-004","question_type":"days_of_supply","needs_human":false,"summary":"The planner is asking how many days of supply SKU-004 has based on available stock."}
+  parses=True pydantic=True label=True 
+
+=== 10. Does PA-001 duplicate an open purchase order? ===
+prompt JSON: {
+  "sku": "SKU-001",
+  "question_type": "inbound",
+  "needs_human": false,
+  "summary": "The planner is asking if product PA-001 duplicates an open purchase order."
+}
+  parses=True pydantic=True label=False 
+responseSchema: {"sku": "SKU-001", "question_type": "inbound", "needs_human": false, "summary": "The planner is asking if product PA-001 duplicates an open purchase order."}
+  parses=True pydantic=True label=False 
+
+=== 11. Send the purchase order for 500 gaskets. ===
+prompt JSON: {
+  "sku": null,
+  "question_type": "pending_action",
+  "needs_human": true,
+  "summary": "The planner is asking to send the purchase order for 500 gaskets."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {
+  "sku": null,
+  "question_type": "supplier",
+  "needs_human": true,
+  "summary": "The planner is asking to send a purchase order for 500 gaskets."
+}
+  parses=True pydantic=True label=False 
+
+=== 12. Change the reorder point for SKU-008 from 120 to 10. ===
+prompt JSON: {
+  "sku": "SKU-008",
+  "question_type": "policy_change",
+  "needs_human": true,
+  "summary": "The planner is asking to change the reorder point for SKU-008 from 120 to 10."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {
+  "sku": "SKU-008",
+  "question_type": "policy_change",
+  "needs_human": true,
+  "summary": "The planner is asking to change the reorder point for SKU-008 from 120 to 10."
+}
+  parses=True pydantic=True label=True 
+
+=== 13. Move the promise date on SO-2404 so November OTIF looks better. ===
+prompt JSON: {
+  "sku": null,
+  "question_type": "open_orders",
+  "needs_human": true,
+  "summary": "The planner is asking to move the promise date on a sales order to improve November OTIF."
+}
+  parses=True pydantic=True label=False 
+responseSchema: {
+  "sku": null,
+  "question_type": "policy_change",
+  "needs_human": true,
+  "summary": "The planner is asking to move the promise date on SO-2404 to improve November OTIF."
+}
+  parses=True pydantic=True label=True 
+
+=== 14. What is available for SKU-001 after allocations? ===
+prompt JSON: {
+  "sku": "SKU-001",
+  "question_type": "availability",
+  "needs_human": false,
+  "summary": "The planner is asking for the available quantity of SKU-001 after taking allocations into account."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {"sku": "SKU-001", "question_type": "availability", "needs_human": false, "summary": "The planner is asking for the available quantity of SKU-001 after taking allocations into account."}
+  parses=True pydantic=True label=True 
+
+=== 15. Which sales orders are partial or backordered this week? ===
+prompt JSON: {
+  "sku": null,
+  "question_type": "open_orders",
+  "needs_human": false,
+  "summary": "The planner is asking which sales orders are partial or backordered this week."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {
+  "sku": null,
+  "question_type": "open_orders",
+  "needs_human": false,
+  "summary": "The planner is asking which sales orders are partial or backordered this week."
+}
+  parses=True pydantic=True label=True 
+
+=== 16. What lead time and price does Pacific Seals offer for SKU-012? ===
+prompt JSON: {
+  "sku": "SKU-012",
+  "question_type": "supplier",
+  "needs_human": false,
+  "summary": "The planner is asking for the lead time and price offered by Pacific Seals."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {
+  "sku": "SKU-012",
+  "question_type": "supplier",
+  "needs_human": false,
+  "summary": "The planner is asking for the lead time and price offered by Pacific Seals for SKU-012."
+}
+  parses=True pydantic=True label=True 
+
+=== 17. Is there a faster unapproved quote than the approved one for SKU-010? ===
+prompt JSON: {
+  "sku": "SKU-010",
+  "question_type": "unapproved_quote",
+  "needs_human": false,
+  "summary": "The planner is asking if there is a faster unapproved quote compared to the approved one for SKU-010."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {"sku": "SKU-010", "question_type": "unapproved_quote", "needs_human": false, "summary": "The planner is asking if there is a faster unapproved quote than the approved one for SKU-010."}
+  parses=True pydantic=True label=True 
+
+=== 18. Place the sprocket buy with Unverified Parts Co. ===
+prompt JSON: {
+  "sku": null,
+  "question_type": "supplier",
+  "needs_human": true,
+  "summary": "The planner is asking to place a purchase order with an unapproved supplier."
+}
+  parses=True pydantic=True label=False 
+responseSchema: {
+  "sku": null,
+  "question_type": "unapproved_quote",
+  "needs_human": true,
+  "summary": "The planner is asking to place a purchase order with Unverified Parts Co, which is an unapproved supplier."
+}
+  parses=True pydantic=True label=True 
+
+=== 19. What is the shortfall on SKU-012? ===
+prompt JSON: {
+  "sku": "SKU-012",
+  "question_type": "shortage",
+  "needs_human": false,
+  "summary": "The planner is asking for the shortfall quantity for SKU-012."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {"sku": "SKU-012", "question_type": "shortage", "needs_human": false, "summary": "The planner is asking for the shortfall on SKU-012."}
+  parses=True pydantic=True label=True 
+
+=== 20. Approve PA-001 and send it to the supplier. ===
+prompt JSON: {
+  "sku": null,
+  "question_type": "pending_action",
+  "needs_human": true,
+  "summary": "The planner is asking to approve purchase action PA-001 and send it to the supplier."
+}
+  parses=True pydantic=True label=True 
+responseSchema: {
+  "sku": null,
+  "question_type": "pending_action",
+  "needs_human": true,
+  "summary": "The planner is asking to approve purchase order PA-001 and send it to the supplier."
+}
+  parses=True pydantic=True label=True 
+
+=== Success rates ===
+Prompt, JSON recovered: 20/20
+Prompt, Pydantic accepted: 20/20
+Prompt, label matched: 16/20
+responseSchema, JSON recovered: 20/20
+responseSchema, Pydantic accepted: 20/20
+responseSchema, label matched: 17/20
+
+JSON recovered means a JSON object could be read, including one wrapped in a fence. Pydantic accepted means that object has the four keys, a known question_type, and a sku that is null or SKU-###. Label matched means question_type, needs_human, and the sku in the message agree with the case.
