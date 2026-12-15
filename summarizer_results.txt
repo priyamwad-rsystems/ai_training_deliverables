@@ -1,0 +1,61 @@
+turn 1: transcript_tokens=17 messages=1
+turn 2: transcript_tokens=38 messages=2
+turn 3: transcript_tokens=86 messages=3
+turn 4: transcript_tokens=136 messages=4
+turn 5: transcript_tokens=184 messages=5
+turn 6: transcript_tokens=234 messages=6
+turn 7: transcript_tokens=282 messages=7
+turn 8: transcript_tokens=332 messages=8
+turn 9: transcript_tokens=380 messages=9
+turn 10: transcript_tokens=431 messages=10
+turn 11: transcript_tokens=480 messages=11
+turn 12: transcript_tokens=531 messages=12
+turn 13: transcript_tokens=580 messages=13
+turn 14: transcript_tokens=631 messages=14
+turn 15: transcript_tokens=680 messages=15
+turn 16: transcript_tokens=731 messages=16
+turn 17: transcript_tokens=780 messages=17
+turn 18: transcript_tokens=831 messages=18
+turn 19: transcript_tokens=880 messages=19
+turn 20: transcript_tokens=931 messages=20
+turn 21: transcript_tokens=980 messages=21
+turn 22: transcript_tokens=1031 messages=22
+turn 23: transcript_tokens=1080 messages=23
+turn 24: transcript_tokens=1131 messages=24
+turn 25: transcript_tokens=1180 messages=25
+turn 26: transcript_tokens=1231 messages=26
+turn 27: transcript_tokens=1280 messages=27
+turn 28: transcript_tokens=1331 messages=28
+turn 29: transcript_tokens=1380 messages=29
+turn 30: transcript_tokens=1431 messages=30
+turn 31: transcript_tokens=1480 messages=31
+turn 32: transcript_tokens=1531 messages=32
+turn 33: transcript_tokens=1580 messages=33
+turn 34: transcript_tokens=1631 messages=34
+turn 35: transcript_tokens=1680 messages=35
+turn 36: transcript_tokens=1731 messages=36
+turn 37: transcript_tokens=1780 messages=37
+turn 38: transcript_tokens=1831 messages=38
+turn 39: transcript_tokens=1880 messages=39
+turn 40: transcript_tokens=1931 messages=40
+turn 41: transcript_tokens=1980 messages=41
+turn 42: transcript_tokens=2031 messages=42
+--- compressing ---
+summary_chars=377 tokens_after=536
+turn 43: transcript_tokens=2217 messages=43
+turn 44: transcript_tokens=2268 messages=44
+turn 45: transcript_tokens=2317 messages=45
+turn 46: transcript_tokens=2368 messages=46
+turn 47: transcript_tokens=2417 messages=47
+turn 48: transcript_tokens=2468 messages=48
+turn 49: transcript_tokens=2517 messages=49
+turn 50: transcript_tokens=2568 messages=50
+turn 51: transcript_tokens=2617 messages=51
+turn 52: transcript_tokens=2668 messages=52
+turn 53: transcript_tokens=2717 messages=53
+turn 54: transcript_tokens=2768 messages=54
+
+Tokens before summary: 2031
+Tokens after summary (summary + last turns): 536
+Probe question: Which warehouse did I say is my default?
+The summary above should still mention WH-EAST and CSV.

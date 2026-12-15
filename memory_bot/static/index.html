@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Memory bot</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; font-size: 15px; }
+    body { margin: 0; display: grid; grid-template-columns: 1fr 260px; height: 100vh; }
+    main { display: flex; flex-direction: column; padding: 12px; }
+    #log { flex: 1; overflow: auto; border: 1px solid #ccc; padding: 8px; margin-bottom: 8px; background: #fafafa; }
+    .row { margin: 6px 0; }
+    .user { color: #036; }
+    .bot { color: #060; }
+    aside { border-left: 1px solid #ccc; padding: 12px; background: #f4f4f4; overflow: auto; }
+    input[type=text] { width: 100%; box-sizing: border-box; margin: 4px 0 8px; }
+    button { margin-right: 6px; }
+    #facts { font-size: 13px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <label>User id <input id="userId" type="text" value="demo" /></label>
+    <div id="log"></div>
+    <form id="form">
+      <input id="input" type="text" placeholder="Message…" autocomplete="off" style="width:85%" />
+      <button type="submit">Send</button>
+    </form>
+  </main>
+  <aside>
+    <strong>Remembered</strong>
+    <button type="button" id="refresh">Refresh</button>
+    <button type="button" id="forget">Forget all</button>
+    <div id="facts"></div>
+  </aside>
+  <script>
+    const log = document.getElementById("log");
+    const userId = document.getElementById("userId");
+    const form = document.getElementById("form");
+    const input = document.getElementById("input");
+    const factsEl = document.getElementById("facts");
+
+    function line(cls, who, text) {
+      const d = document.createElement("div");
+      d.className = "row " + cls;
+      d.textContent = who + ": " + text;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    async function loadMemory() {
+      const id = userId.value.trim();
+      const res = await fetch("/memory?user_id=" + encodeURIComponent(id));
+      const data = await res.json();
+      factsEl.textContent = (data.facts || []).map(f => "• " + f).join("\n") || "(none)";
+      if (data.summary) factsEl.textContent += "\n\nSummary:\n" + data.summary;
+    }
+
+    document.getElementById("refresh").onclick = loadMemory;
+    document.getElementById("forget").onclick = async () => {
+      const id = userId.value.trim();
+      await fetch("/memory?user_id=" + encodeURIComponent(id), { method: "DELETE" });
+      log.innerHTML = "";
+      await loadMemory();
+    };
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const id = userId.value.trim();
+      const message = input.value.trim();
+      if (!message) return;
+      line("user", "You", message);
+      input.value = "";
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: id, message }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        line("bot", "Error", data.detail || res.statusText);
+        return;
+      }
+      line("bot", "Bot", data.reply);
+      if (data.facts_stored?.length) line("bot", "Stored", data.facts_stored.join("; "));
+      await loadMemory();
+    };
+
+    loadMemory();
+  </script>
+</body>
+</html>

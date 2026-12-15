@@ -1,0 +1,28 @@
+Context budget lab
+Fixture: 500 movement rows. Ground truth: {'lowest_net_sku': 'SKU-008', 'min_net': -957, 'sku008_net': -957, 'large_out_count': 1, 'needle_qty': -999, 'needle_sku': 'SKU-008'}
+Cost uses gemini-4-hydrogen $1.5/$7.5 per 1M tokens.
+
+=== Q1: Which SKU has the lowest net delta across all 500 movements? Name the SKU only. ===
+dump: correct=True tokens=22001 answer='SKU-008'
+handle: correct=True tokens=293 answer='SKU-008'
+
+=== Q2: How many movements have delta_qty less than -50? Give an integer. ===
+dump: correct=True tokens=22003 answer='```json\n{"result": 1}\n```'
+handle: correct=True tokens=400 answer='To answer your question:\n\nLooking at the summary provided for `res_01`, all 10 listed SKUs have a `net_delta` (or delta '
+
+=== Q3: What was the delta_qty on row_id 317 and which SKU was it? ===
+dump: correct=True tokens=22032 answer='Based on the provided data, for row_id 317:\n- **SKU**: SKU-008\n- **delta_qty**: -999'
+handle: correct=False tokens=399 answer='Warehouse WH-EAST recorded a negative audit adjustment of 999 units for SKU-008.'
+
+=== Q4: What is the net delta for SKU-008 across all rows? Integer. ===
+dump: correct=False tokens=22005 answer='```json\n{"result": -709}\n```'
+handle: correct=True tokens=288 answer='-957'
+
+=== Q5: Row 317 is the audit needle. What delta_qty was recorded there? ===
+dump: correct=True tokens=21997 answer='-999'
+handle: correct=False tokens=406 answer='Row 317 shows an audit-related inventory decrease of 999 units for SKU-008 at the WH-EAST warehouse.'
+
+=== Totals ===
+dump accuracy 4/5 tokens 110038 est_cost $0.16548
+handle accuracy 3/5 tokens 1786 est_cost $0.00379
+Full dump JSON token estimate: 21939
