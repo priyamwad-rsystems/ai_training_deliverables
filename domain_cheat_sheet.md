@@ -1,6 +1,6 @@
 # Domain cheat sheet
 
-From `inventory.db` on 2026-12-14. Recompute with `python3 week0/inventory_policy.py`.
+From `inventory.db` on 2026-12-14. Recompute with `python3 inventory_policy.py`.
 
 **On hand** is in the building. **Allocated** is already promised. **Available** = on hand − allocated. Hex Bolt is 40 on hand and 15 available, because 25 are on SO-2401.
 
@@ -35,7 +35,7 @@ The MOQ is part of the buy. Pacific's gasket minimum is 100 against a calculated
 
 ## November 2026
 
-`week0/service_metrics.sql` uses the previous calendar month. Both orders shipped complete and arrived a day early.
+`service_metrics.sql` uses the previous calendar month. Both orders shipped complete and arrived a day early.
 
 | Order | Ordered | Shipped | Fill rate | Delivered | Promised | OTIF |
 |---|---:|---:|---:|---|---|---|

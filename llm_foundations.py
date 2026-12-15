@@ -8,7 +8,7 @@ versus grounding comparison.
 
 Setup
 -----
-Put one key in week0/.env (or export it). Do not commit that file.
+Put one key in .env at the repo root (or export it). Do not commit that file.
 
     GROQ_API_KEY=...
     OPENAI_API_KEY=...
@@ -21,9 +21,9 @@ Optional overrides: LLM_PROVIDER, LLM_MODEL, LLM_BASE_URL.
 
 Run from the repo root:
 
-    python3 week0/llm_foundations.py
+    python3 llm_foundations.py
 
-The script writes the same text to week0/llm_foundations_results.txt.
+The script writes the same text to llm_foundations_results.txt.
 """
 
 from __future__ import annotations
@@ -201,7 +201,7 @@ def select_provider() -> Provider:
             chosen = Provider(base.name, "GOOGLE_API_KEY", base.kind, base.url, base.model)
         if chosen is None:
             print("No API key found, so the calls in steps 2–4 have not been sent.")
-            print("Create week0/.env with one line, then say to run the lab again.")
+            print("Create .env in the repo root with one line, then say to run the lab again.")
             print("Example keys: OPENAI_API_KEY, GROQ_API_KEY, ANTHROPIC_API_KEY,")
             print("XAI_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY.")
             print("Optional: LLM_PROVIDER and LLM_MODEL.")
@@ -740,7 +740,7 @@ if __name__ == "__main__":
         message = str(error)
         if "insufficient_quota" in message or "credit_balance_exhausted" in message:
             print("This key is accepted, and the account has no API credits left.")
-            print("Add credits, or put a different provider key in week0/.env and run again.")
+            print("Add credits, or put a different provider key in .env at the repo root and run again.")
         elif "model" in message.lower():
             print("If the model name was rejected, set LLM_MODEL to a chat model that accepts temperature.")
         raise SystemExit(1) from None
