@@ -1,0 +1,243 @@
+Provider: gemini
+Model: gemini-3.5-flash-lite
+Token counts are countTokens on this model, not a character estimate.
+The flat table is the 10 largest shortfalls. Shortfall 0 is at the reorder point.
+
+--- Flat JSON ---
+{
+  "low_stock": [
+    {
+      "sku": "SKU-008",
+      "name": "Gasket",
+      "warehouse": "WH-EAST",
+      "on_hand": 0,
+      "reorder_point": 120,
+      "shortfall": 120
+    },
+    {
+      "sku": "SKU-001",
+      "name": "Hex Bolt",
+      "warehouse": "WH-EAST",
+      "on_hand": 40,
+      "reorder_point": 100,
+      "shortfall": 60
+    },
+    {
+      "sku": "SKU-006",
+      "name": "Copper Wire",
+      "warehouse": "WH-CENTRAL",
+      "on_hand": 15,
+      "reorder_point": 60,
+      "shortfall": 45
+    },
+    {
+      "sku": "SKU-004",
+      "name": "Cotter Pin",
+      "warehouse": "WH-WEST",
+      "on_hand": 12,
+      "reorder_point": 50,
+      "shortfall": 38
+    },
+    {
+      "sku": "SKU-017",
+      "name": "Hinge",
+      "warehouse": "WH-CENTRAL",
+      "on_hand": 8,
+      "reorder_point": 35,
+      "shortfall": 27
+    },
+    {
+      "sku": "SKU-019",
+      "name": "Pulley",
+      "warehouse": "WH-WEST",
+      "on_hand": 3,
+      "reorder_point": 12,
+      "shortfall": 9
+    },
+    {
+      "sku": "SKU-010",
+      "name": "Sprocket",
+      "warehouse": "WH-WEST",
+      "on_hand": 7,
+      "reorder_point": 15,
+      "shortfall": 8
+    },
+    {
+      "sku": "SKU-015",
+      "name": "Sealant",
+      "warehouse": "WH-EAST",
+      "on_hand": 2,
+      "reorder_point": 10,
+      "shortfall": 8
+    },
+    {
+      "sku": "SKU-012",
+      "name": "O-Ring",
+      "warehouse": "WH-EAST",
+      "on_hand": 149,
+      "reorder_point": 150,
+      "shortfall": 1
+    },
+    {
+      "sku": "SKU-002",
+      "name": "Washer",
+      "warehouse": "WH-EAST",
+      "on_hand": 200,
+      "reorder_point": 200,
+      "shortfall": 0
+    }
+  ]
+}
+
+characters=1650 tokens=717
+
+--- Flat JSON compact ---
+{"low_stock":[{"sku":"SKU-008","name":"Gasket","warehouse":"WH-EAST","on_hand":0,"reorder_point":120,"shortfall":120},{"sku":"SKU-001","name":"Hex Bolt","warehouse":"WH-EAST","on_hand":40,"reorder_point":100,"shortfall":60},{"sku":"SKU-006","name":"Copper Wire","warehouse":"WH-CENTRAL","on_hand":15,"reorder_point":60,"shortfall":45},{"sku":"SKU-004","name":"Cotter Pin","warehouse":"WH-WEST","on_hand":12,"reorder_point":50,"shortfall":38},{"sku":"SKU-017","name":"Hinge","warehouse":"WH-CENTRAL","on_hand":8,"reorder_point":35,"shortfall":27},{"sku":"SKU-019","name":"Pulley","warehouse":"WH-WEST","on_hand":3,"reorder_point":12,"shortfall":9},{"sku":"SKU-010","name":"Sprocket","warehouse":"WH-WEST","on_hand":7,"reorder_point":15,"shortfall":8},{"sku":"SKU-015","name":"Sealant","warehouse":"WH-EAST","on_hand":2,"reorder_point":10,"shortfall":8},{"sku":"SKU-012","name":"O-Ring","warehouse":"WH-EAST","on_hand":149,"reorder_point":150,"shortfall":1},{"sku":"SKU-002","name":"Washer","warehouse":"WH-EAST","on_hand":200,"reorder_point":200,"shortfall":0}]}
+
+characters=1062 tokens=418
+
+--- Flat TOON ---
+low_stock[10]{sku,name,warehouse,on_hand,reorder_point,shortfall}:
+  SKU-008,Gasket,WH-EAST,0,120,120
+  SKU-001,Hex Bolt,WH-EAST,40,100,60
+  SKU-006,Copper Wire,WH-CENTRAL,15,60,45
+  SKU-004,Cotter Pin,WH-WEST,12,50,38
+  SKU-017,Hinge,WH-CENTRAL,8,35,27
+  SKU-019,Pulley,WH-WEST,3,12,9
+  SKU-010,Sprocket,WH-WEST,7,15,8
+  SKU-015,Sealant,WH-EAST,2,10,8
+  SKU-012,O-Ring,WH-EAST,149,150,1
+  SKU-002,Washer,WH-EAST,200,200,0
+
+characters=423 tokens=268
+
+--- Nested JSON ---
+{
+  "low_stock": [
+    {
+      "sku": "SKU-008",
+      "name": "Gasket",
+      "quotes": [
+        {
+          "supplier": "Unverified Parts Co",
+          "approved": 0,
+          "lead_time_days": 3
+        },
+        {
+          "supplier": "Pacific Seals",
+          "approved": 1,
+          "lead_time_days": 6
+        },
+        {
+          "supplier": "Apex Fasteners",
+          "approved": 1,
+          "lead_time_days": 10
+        }
+      ]
+    },
+    {
+      "sku": "SKU-001",
+      "name": "Hex Bolt",
+      "quotes": [
+        {
+          "supplier": "Apex Fasteners",
+          "approved": 1,
+          "lead_time_days": 7
+        }
+      ]
+    },
+    {
+      "sku": "SKU-006",
+      "name": "Copper Wire",
+      "quotes": [
+        {
+          "supplier": "Northwire Metals",
+          "approved": 1,
+          "lead_time_days": 12
+        }
+      ]
+    }
+  ]
+}
+
+characters=877 tokens=303
+
+--- Nested TOON ---
+low_stock[3]:
+  - sku: SKU-008
+    name: Gasket
+    quotes[3]{supplier,approved,lead_time_days}:
+      Unverified Parts Co,0,3
+      Pacific Seals,1,6
+      Apex Fasteners,1,10
+  - sku: SKU-001
+    name: Hex Bolt
+    quotes[1]{supplier,approved,lead_time_days}:
+      Apex Fasteners,1,7
+  - sku: SKU-006
+    name: Copper Wire
+    quotes[1]{supplier,approved,lead_time_days}:
+      Northwire Metals,1,12
+
+characters=403 tokens=150
+
+--- Irregular JSON ---
+{
+  "decision": {
+    "sku": "SKU-008",
+    "shortfall": 120,
+    "quotes": [
+      {
+        "supplier": "Pacific Seals",
+        "approved": 1,
+        "lead_time_days": 6
+      },
+      {
+        "supplier": "Unverified Parts Co",
+        "approved": 0,
+        "lead_time_days": 3,
+        "blocked_reason": "approved flag is 0"
+      }
+    ],
+    "open_po": {
+      "id": "PO-5001",
+      "qty": 500,
+      "duplicates_pending": [
+        "PA-001"
+      ]
+    }
+  }
+}
+
+characters=473 tokens=185
+
+--- Irregular JSON compact ---
+{"decision":{"sku":"SKU-008","shortfall":120,"quotes":[{"supplier":"Pacific Seals","approved":1,"lead_time_days":6},{"supplier":"Unverified Parts Co","approved":0,"lead_time_days":3,"blocked_reason":"approved flag is 0"}],"open_po":{"id":"PO-5001","qty":500,"duplicates_pending":["PA-001"]}}}
+
+characters=293 tokens=99
+
+--- Irregular TOON ---
+decision:
+  sku: SKU-008
+  shortfall: 120
+  quotes[2]:
+    - supplier: Pacific Seals
+      approved: 1
+      lead_time_days: 6
+    - supplier: Unverified Parts Co
+      approved: 0
+      lead_time_days: 3
+      blocked_reason: approved flag is 0
+  open_po:
+    id: PO-5001
+    qty: 500
+    duplicates_pending[1]: PA-001
+
+characters=320 tokens=123
+
+=== Comparison ===
+Flat table against indented JSON: TOON is 268 tokens, JSON is 717. TOON is 449 tokens shorter, 63% less than the JSON.
+Flat table against compact JSON: TOON is 268 tokens, JSON is 418. Difference: 150 tokens.
+Nested supplier lists: TOON is 150 tokens, JSON is 303 (153 tokens apart). Each quote list is still a uniform table, so the inner rows stay short.
+Irregular decision: TOON is 123 tokens, indented JSON is 185 (62 tokens apart). Compact JSON for the same document is 99 tokens. The quotes do not share fields, so the field names cannot be declared once.
+The saving shows up on a uniform list: one header, then rows. A nested decision with uneven quote fields does not get that header, so keep it in JSON.
