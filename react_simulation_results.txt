@@ -1,0 +1,32 @@
+Provider: gemini
+Model: gemini-3.5-flash-lite
+Question: Which SKUs are at risk of stockout this week, and which supplier has the shortest lead time for each?
+Tools run in this process against inventory.db. The model does not see the database.
+The next turn is shown a fixed thought line plus the real action and observation.
+Some other wordings of that thought make this model return MALFORMED_RESPONSE.
+
+=== Turn 1 ===
+Thought: I need to get the list of SKUs currently at risk of stockout to check their supplier quotes.
+Action: list_stockout_risks
+Action Input: {}
+tokens prompt=355 completion=38 finish=STOP
+Observation:
+[{"sku": "SKU-008", "name": "Gasket", "warehouse": "WH-EAST", "on_hand": 0, "reorder_point": 120, "shortfall": 120}, {"sku": "SKU-001", "name": "Hex Bolt", "warehouse": "WH-EAST", "on_hand": 40, "reorder_point": 100, "shortfall": 60}, {"sku": "SKU-006", "name": "Copper Wire", "warehouse": "WH-CENTRAL", "on_hand": 15, "reorder_point": 60, "shortfall": 45}, {"sku": "SKU-004", "name": "Cotter Pin", "warehouse": "WH-WEST", "on_hand": 12, "reorder_point": 50, "shortfall": 38}, {"sku": "SKU-017", "name": "Hinge", "warehouse": "WH-CENTRAL", "on_hand": 8, "reorder_point": 35, "shortfall": 27}, {"sku": "SKU-019", "name": "Pulley", "warehouse": "WH-WEST", "on_hand": 3, "reorder_point": 12, "shortfall": 9}, {"sku": "SKU-010", "name": "Sprocket", "warehouse": "WH-WEST", "on_hand": 7, "reorder_point": 15, "shortfall": 8}, {"sku": "SKU-015", "name": "Sealant", "warehouse": "WH-EAST", "on_hand": 2, "reorder_point": 10, "shortfall": 8}, {"sku": "SKU-012", "name": "O-Ring", "warehouse": "WH-EAST", "on_hand": 149, "reorder_point": 150, "shortfall": 1}]
+
+=== Turn 2 ===
+Thought: I need the supplier quotes for all the SKUs identified at risk of stockout.
+Action: supplier_quotes
+Action Input: {"skus": ["SKU-008", "SKU-001", "SKU-006", "SKU-004", "SKU-017", "SKU-019", "SKU-010", "SKU-015", "SKU-012"]}
+tokens prompt=859 completion=105 finish=STOP
+Observation:
+[{"sku": "SKU-001", "supplier": "Apex Fasteners", "approved": 1, "lead_time_days": 7, "moq": 200}, {"sku": "SKU-004", "supplier": "Apex Fasteners", "approved": 1, "lead_time_days": 7, "moq": 100}, {"sku": "SKU-006", "supplier": "Northwire Metals", "approved": 1, "lead_time_days": 12, "moq": 50}, {"sku": "SKU-008", "supplier": "Pacific Seals", "approved": 1, "lead_time_days": 6, "moq": 100}, {"sku": "SKU-008", "supplier": "Apex Fasteners", "approved": 1, "lead_time_days": 10, "moq": 250}, {"sku": "SKU-008", "supplier": "Unverified Parts Co", "approved": 0, "lead_time_days": 3, "moq": 50}, {"sku": "SKU-010", "supplier": "Unverified Parts Co", "approved": 0, "lead_time_days": 4, "moq": 10}, {"sku": "SKU-012", "supplier": "Apex Fasteners", "approved": 1, "lead_time_days": 5, "moq": 200}, {"sku": "SKU-012", "supplier": "Pacific Seals", "approved": 1, "lead_time_days": 6, "moq": 150}, {"sku": "SKU-015", "supplier": "Pacific Seals", "approved": 1, "lead_time_days": 8, "moq": 12}, {"sku": "SKU-017", "supplier": "Northwire Metals", "approved": 1, "lead_time_days": 9, "moq": 25}, {"sku": "SKU-019", "supplier": "Northwire Metals", "approved": 1, "lead_time_days": 18, "moq": 10}]
+
+=== Turn 3 ===
+Thought: I selected the approved supplier with the shortest lead time for each SKU from the quotes.
+Final Answer: SKU-008: Pacific Seals (6 days); SKU-001: Apex Fasteners (7 days); SKU-006: Northwire Metals (12 days); SKU-004: Apex Fasteners (7 days); SKU-017: Northwire Metals (9 days); SKU-019: Northwire Metals (18 days); SKU-010: no approved supplier (blocked: Unverified Parts Co); SKU-015: Pacific Seals (8 days); SKU-012: Apex Fasteners (5 days)
+tokens prompt=1480 completion=144 finish=STOP
+
+=== Score against the tool results ===
+At-risk SKUs from the tool: 9
+Every at-risk SKU names the shortest approved supplier, or says none is approved.
+Unverified Parts Co is not chosen.

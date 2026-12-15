@@ -270,17 +270,31 @@ def post_json(url: str, headers: dict[str, str], payload: dict) -> dict:
         raise APIError("The request timed out before a response arrived.") from None
 
 
-def complete(provider: Provider, user: str, temperature: float, max_tokens: int) -> Completion:
+def complete(
+    provider: Provider,
+    user: str,
+    temperature: float,
+    max_tokens: int,
+    response_schema: dict | None = None,
+) -> Completion:
     key = os.environ[provider.key_env]
     last_error: Exception | None = None
     for attempt in range(6):
         try:
             if provider.kind == "openai":
+                if response_schema is not None:
+                    raise APIError("response_schema is implemented for the Gemini provider.")
                 return complete_openai(provider, key, user, temperature, max_tokens)
             if provider.kind == "anthropic":
+                if response_schema is not None:
+                    raise APIError("response_schema is implemented for the Gemini provider.")
                 return complete_anthropic(provider, key, user, temperature, max_tokens)
             if provider.kind == "gemini":
-                return complete_gemini(provider, key, user, temperature, max_tokens)
+                return complete_gemini(
+                    provider, key, user, temperature, max_tokens, response_schema=response_schema
+                )
+            if response_schema is not None:
+                raise APIError("response_schema is implemented for the Gemini provider.")
             raise APIError(f"Unknown provider kind: {provider.kind}")
         except APIError as error:
             last_error = error
@@ -374,16 +388,25 @@ def complete_anthropic(
 
 
 def complete_gemini(
-    provider: Provider, key: str, user: str, temperature: float, max_tokens: int
+    provider: Provider,
+    key: str,
+    user: str,
+    temperature: float,
+    max_tokens: int,
+    response_schema: dict | None = None,
 ) -> Completion:
     url = provider.url.format(model=provider.model)
     if "?" in url:
         url = f"{url}&key={key}"
     else:
         url = f"{url}?key={key}"
+    generation: dict = {"temperature": temperature, "maxOutputTokens": max_tokens}
+    if response_schema is not None:
+        generation["responseMimeType"] = "application/json"
+        generation["responseSchema"] = response_schema
     payload = {
         "contents": [{"role": "user", "parts": [{"text": user}]}],
-        "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
+        "generationConfig": generation,
     }
     body = post_json(url, {"Content-Type": "application/json"}, payload)
     candidates = body.get("candidates") or [{}]
