@@ -1,0 +1,29 @@
+Provider: gemini
+Model: gemini-3.5-flash-lite
+SKU: SKU-008 Gasket
+The database value is printed after both calls so the first prompt stays blind in this log too.
+
+=== No row in the prompt ===
+What is the on-hand quantity of SKU-008? Name the warehouse and give the on-hand quantity as an integer.
+
+It looks like you forgot to provide the data, inventory list, or context needed to answer this question. Please share the relevant data or document, and I will gladly find the warehouse and on-hand quantity for SKU-008 for you!
+tokens prompt=29 completion=50 total=79
+
+=== Same question with the inventory.db row pasted in ===
+What is the on-hand quantity of SKU-008? Name the warehouse and give the on-hand quantity as an integer.
+
+Use only this row from inventory.db. Do not use any other source.
+
+sku | name | warehouse | on_hand
+SKU-008 | Gasket | WH-EAST | 0
+
+Warehouse: WH-EAST
+On-hand quantity: 0
+tokens prompt=73 completion=13 total=86
+
+=== Database row, read locally ===
+SKU-008 | Gasket | WH-EAST | on_hand=0
+
+Ungrounded answer contains the true on-hand integer (0): False. The call had no database connection, so a match would still be an unsupported number.
+Grounded answer contains on-hand 0: True. Contains WH-EAST: True.
+Prompt tokens moved from 29 to 73 once the row was inside the window.
