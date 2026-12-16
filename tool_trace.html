@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Tool trace</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 16px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #ccc; padding: 6px; vertical-align: top; font-size: 13px; }
+  pre { margin: 0; white-space: pre-wrap; }
+  .ok { color: #064; }
+  .fail { color: #900; }
+</style>
+</head>
+<body>
+<h1>Tool trace</h1>
+<p>9 calls from /Users/priyamwadpathak/Dev/ai_training_deliverables/data/tool_trace.jsonl.</p>
+<table>
+<thead><tr><th>Time</th><th>Tool</th><th>Status</th><th>Attempt</th><th>ms</th><th>Inputs</th><th>Output</th><th>Error</th></tr></thead>
+<tbody>
+<tr><td>2026-12-16T16:44:27Z</td><td>calculator</td><td class='ok'>ok</td><td>1</td><td>0.6</td><td><pre>{
+  &quot;expression&quot;: &quot;(40 - 25) * 3 + 9&quot;
+}</pre></td><td><pre>54.0</pre></td><td></td></tr><tr><td>2026-12-16T16:44:46Z</td><td>weather</td><td class='ok'>ok</td><td>1</td><td>1250.0</td><td><pre>{
+  &quot;city&quot;: &quot;Pune&quot;
+}</pre></td><td><pre>{
+  &quot;city&quot;: &quot;Pune&quot;,
+  &quot;country&quot;: &quot;India&quot;,
+  &quot;temperature_c&quot;: 23.4
+}</pre></td><td></td></tr><tr><td>2026-12-16T16:45:04Z</td><td>web_search</td><td class='ok'>ok</td><td>1</td><td>0.1</td><td><pre>{
+  &quot;query&quot;: &quot;approved gasket supplier lead time&quot;
+}</pre></td><td><pre>[
+  {
+    &quot;title&quot;: &quot;Pacific Seals gasket quote&quot;,
+    &quot;text&quot;: &quot;Pacific Seals is an approved gasket supplier. Lead time is 6 days and the MOQ is 100.&quot;
+  }
+]</pre></td><td></td></tr><tr><td>2026-12-16T16:45:16Z</td><td>get_stock_level</td><td class='ok'>ok</td><td>1</td><td>2.9</td><td><pre>{
+  &quot;sku&quot;: &quot;SKU-008&quot;
+}</pre></td><td><pre>[
+  {
+    &quot;sku&quot;: &quot;SKU-008&quot;,
+    &quot;name&quot;: &quot;Gasket&quot;,
+    &quot;warehouse&quot;: &quot;WH-EAST&quot;,
+    &quot;on_hand&quot;: 0,
+    &quot;allocated&quot;: 0,
+    &quot;available&quot;: 0,
+    &quot;reorder_point&quot;: 120
+  }
+]</pre></td><td></td></tr><tr><td>2026-12-16T16:45:25Z</td><td>list_low_stock</td><td class='ok'>ok</td><td>1</td><td>2.4</td><td><pre>{}</pre></td><td><pre>[
+  {
+    &quot;sku&quot;: &quot;SKU-008&quot;,
+    &quot;name&quot;: &quot;Gasket&quot;,
+    &quot;warehouse&quot;: &quot;WH-EAST&quot;,
+    &quot;on_hand&quot;: 0,
+    &quot;reorder_point&quot;: 120,
+    &quot;shortfall&quot;: 120
+  },
+  {
+    &quot;sku&quot;: &quot;SKU-001&quot;,
+    &quot;name&quot;: &quot;Hex Bolt&quot;,
+    &quot;warehouse&quot;: &quot;WH-EAST&quot;,
+    &quot;on_hand&quot;: 40,
+    &quot;reorder_point&quot;: 100,
+    &quot;shortfall&quot;: 60
+  },
+  {
+    &quot;sku&quot;: &quot;SKU-006&quot;,
+    &quot;name&quot;: &quot;Copper Wire&quot;,
+    &quot;warehouse&quot;: &quot;WH-CENTRAL&quot;,
+    &quot;on_hand&quot;: 15,
+    &quot;reorder_point&quot;: 60,
+    &quot;shortfall&quot;: 45
+  },
+  {
+    &quot;sku&quot;: &quot;SKU-004&quot;,
+    &quot;name&quot;: &quot;Cotter Pin&quot;,
+    &quot;warehouse&quot;: &quot;WH-WEST&quot;,
+    &quot;on_hand&quot;: 12,
+    &quot;reorder_point&quot;: 50,
+    &quot;shortfall&quot;: 38
+  },
+  {
+    &quot;sku&quot;: &quot;SKU-017&quot;,
+    &quot;name&quot;: &quot;Hinge&quot;,
+    &quot;warehouse&quot;: &quot;WH-CENTRAL&quot;,
+    &quot;on_hand&quot;: 8,
+    &quot;reorder_point&quot;: 35,
+    &quot;shortfall&quot;: 27
+  },
+  {
+    &quot;sku&quot;: &quot;SKU-019&quot;,
+    &quot;name&quot;: &quot;Pulley&quot;,
+    &quot;warehouse&quot;: &quot;WH-WEST&quot;,
+    &quot;on_hand&quot;: 3,
+    &quot;reorder_point&quot;: 12,
+    &quot;shortfall&quot;: 9
+  },
+  {
+    &quot;sku&quot;: &quot;SKU-010&quot;,
+    &quot;name&quot;: &quot;Sprocket&quot;,
+    &quot;warehouse&quot;: &quot;WH-WEST&quot;,
+    &quot;on_hand&quot;: 7,
+    &quot;reorder_point&quot;: 15,
+    &quot;shortfall&quot;: 8
+  },
+  {
+    &quot;sku&quot;: &quot;SKU-015&quot;,
+    &quot;name&quot;: &quot;Sealant&quot;,
+    &quot;warehouse&quot;: &quot;WH-EAST&quot;,
+    &quot;on_hand&quot;: 2,
+    &quot;reorder_point&quot;: 10,
+    &quot;shortfall&quot;: 8
+  },
+  {
+    &quot;sku&quot;: &quot;SKU-012&quot;,
+    &quot;name&quot;: &quot;O-Ring&quot;,
+    &quot;warehouse&quot;: &quot;WH-EAST&quot;,
+    &quot;on_hand&quot;: 149,
+    &quot;reorder_point&quot;: 150,
+    &quot;shortfall&quot;: 1
+  }
+]</pre></td><td></td></tr><tr><td>2026-12-16T16:45:45Z</td><td>get_order_status</td><td class='ok'>ok</td><td>1</td><td>3.1</td><td><pre>{
+  &quot;order_id&quot;: &quot;SO-2404&quot;
+}</pre></td><td><pre>{
+  &quot;order_id&quot;: &quot;SO-2404&quot;,
+  &quot;status&quot;: &quot;backordered&quot;,
+  &quot;order_date&quot;: &quot;2026-12-11&quot;,
+  &quot;promised_date&quot;: &quot;2026-12-19&quot;,
+  &quot;delivered_date&quot;: null,
+  &quot;warehouse&quot;: &quot;WH-EAST&quot;,
+  &quot;lines&quot;: [
+    {
+      &quot;line_no&quot;: 1,
+      &quot;sku&quot;: &quot;SKU-008&quot;,
+      &quot;qty_ordered&quot;: 15,
+      &quot;qty_shipped&quot;: 0
+    }
+  ]
+}</pre></td><td></td></tr><tr><td>2026-12-16T16:46:03Z</td><td>weather</td><td class='fail'>fail</td><td>1</td><td>618.1</td><td><pre>{
+  &quot;city&quot;: &quot;NotARealCityZZZ&quot;
+}</pre></td><td><pre>null</pre></td><td>No weather location matched &#x27;NotARealCityZZZ&#x27;.</td></tr><tr><td>2026-12-16T16:46:04Z</td><td>weather</td><td class='fail'>fail</td><td>2</td><td>660.3</td><td><pre>{
+  &quot;city&quot;: &quot;NotARealCityZZZ&quot;
+}</pre></td><td><pre>null</pre></td><td>No weather location matched &#x27;NotARealCityZZZ&#x27;.</td></tr><tr><td>2026-12-16T16:46:05Z</td><td>weather</td><td class='fail'>fail</td><td>3</td><td>691.3</td><td><pre>{
+  &quot;city&quot;: &quot;NotARealCityZZZ&quot;
+}</pre></td><td><pre>null</pre></td><td>No weather location matched &#x27;NotARealCityZZZ&#x27;.</td></tr>
+</tbody>
+</table>
+</body>
+</html>

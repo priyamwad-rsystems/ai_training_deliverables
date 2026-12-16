@@ -1,0 +1,32 @@
+Provider: gemini gemini-3.5-flash-lite
+Tools: calculator, weather, web_search, get_stock_level, list_low_stock, get_order_status
+
+=== What is (40 - 25) * 3 + 9? ===
+tool calculator {'expression': '(40 - 25) * 3 + 9'}
+The result of (40 - 25) * 3 + 9 is 54.
+
+=== What is the current temperature in Pune? ===
+tool weather {'city': 'Pune'}
+The current temperature in Pune is 23.4°C.
+
+=== Search for the approved gasket supplier lead time. ===
+tool web_search {'query': 'approved gasket supplier lead time'}
+The approved gasket supplier, Pacific Seals, has a lead time of 6 days and a minimum order quantity (MOQ) of 100.
+
+=== What is the on-hand quantity of SKU-008? ===
+tool get_stock_level {'sku': 'SKU-008'}
+The on-hand quantity of SKU-008 is 0.
+
+=== Which SKUs are below their reorder point? Name the SKU with the largest shortfall. ===
+tool list_low_stock {}
+The SKUs below their reorder point are SKU-008, SKU-001, SKU-006, SKU-004, SKU-017, SKU-019, SKU-010, SKU-015, and SKU-012. The SKU with the largest shortfall is SKU-008 (Gasket) with a shortfall of 120.
+
+=== What is the status of sales order SO-2404? ===
+tool get_order_status {'order_id': 'SO-2404'}
+Sales order SO-2404 has a status of backordered. It was ordered on 2026-12-11 and promised for 2026-12-19 from WH-EAST, with 15 units of SKU-008 ordered and 0 shipped.
+
+=== What is the weather in NotARealCityZZZ? ===
+tool weather {'city': 'NotARealCityZZZ'}
+The weather tool failed to find data for NotARealCityZZZ.
+
+Trace view: /Users/priyamwadpathak/Dev/ai_training_deliverables/tool_trace.html

@@ -1,0 +1,6 @@
+Tools advertised by the server: stock_level, low_stock, order_status
+stock_level SKU-008:
+[{"sku": "SKU-008", "name": "Gasket", "warehouse": "WH-EAST", "on_hand": 0, "allocated": 0, "available": 0, "reorder_point": 120}]
+low_stock count check: response starts [{"sku": "SKU-008", "name": "Gasket", "warehouse": "WH-EAST", "on_hand": 0, "reo
+order_status SO-2404:
+{"found": true, "order_id": "SO-2404", "status": "backordered", "order_date": "2026-12-11", "promised_date": "2026-12-19", "delivered_date": null, "warehouse": "WH-EAST", "lines": [{"line_no": 1, "sku": "SKU-008", "qty_ordered": 15, "qty_shipped": 0}]}
